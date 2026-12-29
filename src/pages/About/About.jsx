@@ -22,8 +22,8 @@ const PROJECTS = [
 ];
 
 const EDUCATION = [
-  { year: '2024', name: 'Master of Computer Applications (MCA)', grade: '9.3 / 10 CGPA' },
-  { year: '2022', name: 'Bachelor of Computer Applications (BCA)', grade: '9.03 / 10 CGPA' },
+  { year: '2024', name: 'Master of Computer Applications (MCA)', grade: '9.02 / 10 CGPA' },
+  { year: '2022', name: 'Bachelor of Computer Applications (BCA)', grade: '9.3 / 10 CGPA' },
 ];
 
 const About = () => {
