@@ -1,0 +1,42 @@
+.route { --step: 260ms; display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+.route-stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+
+/* The stretch of line that leads into each stop */
+.route-stop:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 27px;
+  right: 50%;
+  width: 100%;
+  height: 6px;
+  background: var(--lamp);
+  transform-origin: left;
+}
+.route-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 5px solid var(--lamp);
+  border-radius: 50%;
+  background: var(--s2);
+  font-size: 1.75rem;
+}
+.route-text { display: flex; flex-direction: column; padding-inline: 4px; font-size: 1rem; line-height: 1.3; }
+.route-text strong { font-weight: 700; }
+.route-text span { color: var(--muted); }
+
+.route.run .route-stop::before { animation: route-line var(--step) linear calc((var(--i) - 1) * var(--step)) backwards; }
+.route.run .route-node { animation: route-node 420ms var(--ease-out) calc(var(--i) * var(--step)) backwards; }
+@keyframes route-line { from { transform: scaleX(0); } }
+@keyframes route-node { from { border-color: #5c5c61; transform: scale(0.72); } 45% { transform: scale(1.1); } }
+
+@media (max-width: 720px) {
+  .route { grid-template-columns: 1fr; gap: 18px; }
+  .route-stop { flex-direction: row; gap: 16px; text-align: left; }
+  .route-stop:not(:first-child)::before { top: auto; right: auto; bottom: 50%; left: 23px; width: 6px; height: calc(100% + 18px); transform-origin: top; }
+  .route-node { width: 52px; height: 52px; font-size: 1.5rem; flex: none; }
+  @keyframes route-line { from { transform: scaleY(0); } }
+}

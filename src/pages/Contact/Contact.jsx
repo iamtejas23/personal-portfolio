@@ -1,6 +1,7 @@
 import React from 'react';
 import './contact.css';
-import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub, FaCopy } from 'react-icons/fa';
+import { TbMail, TbMapPin, TbBrandLinkedin, TbBrandGithub, TbCopy, TbSend } from 'react-icons/tb';
+import PageBoard from '../../components/PageBoard/PageBoard';
 import useSEO from '../../hooks/useSEO';
 import { showToast } from '../../components/Toast/Toast';
 import { ROUTE_SEO } from '../../seo/seoConfig';
@@ -11,64 +12,13 @@ const ContactForm = () => {
   });
 
   return (
-    <div className="contact-page">
-      <div className="contact-container">
+    <>
+      <PageBoard marathi="संपर्क" title="Contact">
+        Whether it's a project, a question, or just a hello, I'd love to hear from you.
+      </PageBoard>
+      <div className="wrap contact-grid">
 
-        {/* Left — info */}
-        <div className="contact-info">
-          <h1 className="contact-heading">Contact Tejas Mane</h1>
-          <p className="contact-subtext">
-            Whether it's a project, a question, or just a hello — I'd love to hear from you.
-          </p>
-
-          <div className="contact-details">
-            <div className="contact-detail-item">
-              <FaEnvelope aria-hidden="true" />
-              <a href="mailto:tsmane8787@gmail.com">tsmane8787@gmail.com</a>
-              <button
-                type="button"
-                className="btn-copy-email"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText('tsmane8787@gmail.com');
-                    showToast('Email copied');
-                  } catch {
-                    showToast('Could not copy — tap the email instead');
-                  }
-                }}
-                aria-label="Copy email address"
-              >
-                <FaCopy aria-hidden="true" />
-              </button>
-            </div>
-            <div className="contact-detail-item">
-              <FaMapMarkerAlt aria-hidden="true" />
-              <span>Kolhapur, Maharashtra, India</span>
-            </div>
-            <div className="contact-detail-item">
-              <FaLinkedin aria-hidden="true" />
-              <a
-                href="https://www.linkedin.com/in/iamtejas23/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                linkedin.com/in/iamtejas23
-              </a>
-            </div>
-            <div className="contact-detail-item">
-              <FaGithub aria-hidden="true" />
-              <a
-                href="https://github.com/iamtejas23"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github.com/iamtejas23
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right — form */}
+        {/* Message form */}
         <div className="contact-form-wrap">
           <form
             action="https://formsubmit.co/tsmane8787@gmail.com"
@@ -83,7 +33,6 @@ const ContactForm = () => {
                 type="text"
                 id="name"
                 name="name"
-                placeholder="Your full name"
                 required
                 autoComplete="name"
               />
@@ -112,14 +61,62 @@ const ContactForm = () => {
               />
             </div>
 
-            <button type="submit" className="btn-send">
-              Send Message
+            <button type="submit" className="btn btn-solid btn-send">
+              <TbSend aria-hidden="true" /> Send message
             </button>
           </form>
         </div>
 
+        {/* Direct details */}
+        <div className="contact-info">
+          <div className="contact-details">
+            <div className="contact-detail-item">
+              <TbMail aria-hidden="true" />
+              <a href="mailto:tsmane8787@gmail.com">tsmane8787@gmail.com</a>
+              <button
+                type="button"
+                className="btn-copy-email"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText('tsmane8787@gmail.com');
+                    showToast('Email copied');
+                  } catch {
+                    showToast('Could not copy — tap the email instead');
+                  }
+                }}
+                aria-label="Copy email address"
+              >
+                <TbCopy aria-hidden="true" />
+              </button>
+            </div>
+            <div className="contact-detail-item">
+              <TbMapPin aria-hidden="true" />
+              <span>Kolhapur, Maharashtra, India</span>
+            </div>
+            <div className="contact-detail-item">
+              <TbBrandLinkedin aria-hidden="true" />
+              <a
+                href="https://www.linkedin.com/in/iamtejas23/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/in/iamtejas23
+              </a>
+            </div>
+            <div className="contact-detail-item">
+              <TbBrandGithub aria-hidden="true" />
+              <a
+                href="https://github.com/iamtejas23"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/iamtejas23
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

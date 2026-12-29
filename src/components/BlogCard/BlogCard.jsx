@@ -1,5 +1,7 @@
 import React from 'react';
-import { FaExternalLinkAlt, FaMedium } from 'react-icons/fa';
+import { TbArrowUpRight } from 'react-icons/tb';
+import { SiMedium } from 'react-icons/si';
+import PageBoard from '../PageBoard/PageBoard';
 import './BlogCard.css';
 import useSEO from '../../hooks/useSEO';
 import { BLOG_POSTS, ROUTE_SEO } from '../../seo/seoConfig';
@@ -24,52 +26,32 @@ const BlogCard = () => {
   });
 
   return (
-    <div className="blogs-page">
-      <div className="blogs-header">
-        <h1 className="blogs-title">Writing</h1>
-        <p className="blogs-subtitle">
-          Notes on SyncerD and DevOps — Git sync, container images, and keeping
-          platforms in lockstep. Published on Medium.
-        </p>
-      </div>
+    <>
+      <PageBoard marathi="लेखन" title="Writing">
+        Notes on SyncerD and DevOps: Git sync, container images, and keeping
+        platforms in lockstep. Published on Medium.
+      </PageBoard>
 
-      <div className="blog-grid">
+      <div className="wrap blog-list">
         {blogData.map((blog) => (
-          <article key={blog.link} className="blog-card">
-            <a
-              href={blog.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="blog-card-link"
-              aria-label={`Read ${blog.name} on Medium`}
-            >
-              <div className="blog-cover">
-                <img src={blog.image} alt="" loading="lazy" decoding="async" width="640" height="320" />
-              </div>
-
-              <div className="blog-content">
-                <div className="blog-meta">
-                  <span className="blog-source">
-                    <FaMedium aria-hidden="true" /> Medium
-                  </span>
-                  <time dateTime={blog.dateTime}>{blog.date}</time>
-                </div>
-                <h2 className="blog-name">{blog.name}</h2>
-                <p className="blog-description">{blog.description}</p>
-                <div className="blog-tags">
-                  {blog.tags.map((tag) => (
-                    <span key={tag} className="blog-tag">{tag}</span>
-                  ))}
-                </div>
-                <span className="blog-link">
-                  Read on Medium <FaExternalLinkAlt size={11} />
+          <article key={blog.link} className="blog-post">
+            <a href={blog.link} target="_blank" rel="noopener noreferrer">
+              <span className="blog-cover">
+                <img src={blog.image} alt="" loading="lazy" decoding="async" width="1024" height="576" />
+              </span>
+              <div>
+                <time dateTime={blog.dateTime}>{blog.date}</time>
+                <h2>{blog.name}</h2>
+                <p>{blog.description}</p>
+                <span className="blog-read">
+                  <SiMedium aria-hidden="true" /> Read on Medium <TbArrowUpRight aria-hidden="true" />
                 </span>
               </div>
             </a>
           </article>
         ))}
       </div>
-    </div>
+    </>
   );
 };
 

@@ -1,19 +1,19 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  FaHome, FaInfoCircle, FaEnvelope, FaNewspaper, FaGithub,
-  FaLinkedin, FaSearch, FaCopy,
-} from 'react-icons/fa';
+  TbHome, TbUser, TbMail, TbArticle, TbBrandGithub, TbBrandLinkedin, TbSearch, TbCopy,
+  TbRoute, TbBrandMedium, TbAppWindow,
+} from 'react-icons/tb';
 import { projectsData } from '../Projects/Projects';
 import { blogData } from '../BlogCard/BlogCard';
 import { showToast } from '../Toast/Toast';
 import './CommandPalette.css';
 
 const PAGES = [
-  { id: 'home', label: 'Home', hint: 'Overview, projects, skills', icon: FaHome, to: '/' },
-  { id: 'about', label: 'About', hint: 'Background and education', icon: FaInfoCircle, to: '/about' },
-  { id: 'contact', label: 'Contact', hint: 'Send a message', icon: FaEnvelope, to: '/contact' },
-  { id: 'blogs', label: 'Blogs', hint: 'SyncerD on Medium', icon: FaNewspaper, to: '/blogs' },
+  { id: 'home', label: 'Home', hint: 'Overview, projects, skills', icon: TbHome, to: '/' },
+  { id: 'about', label: 'About', hint: 'Background and education', icon: TbUser, to: '/about' },
+  { id: 'contact', label: 'Contact', hint: 'Send a message', icon: TbMail, to: '/contact' },
+  { id: 'blogs', label: 'Writing', hint: 'SyncerD on Medium', icon: TbArticle, to: '/blogs' },
 ];
 
 const ACTIONS = [
@@ -21,7 +21,7 @@ const ACTIONS = [
     id: 'email',
     label: 'Copy email',
     hint: 'tsmane8787@gmail.com',
-    icon: FaCopy,
+    icon: TbCopy,
     run: async () => {
       try {
         await navigator.clipboard.writeText('tsmane8787@gmail.com');
@@ -35,14 +35,14 @@ const ACTIONS = [
     id: 'github',
     label: 'Open GitHub',
     hint: 'iamtejas23',
-    icon: FaGithub,
+    icon: TbBrandGithub,
     href: 'https://github.com/iamtejas23',
   },
   {
     id: 'linkedin',
     label: 'Open LinkedIn',
     hint: 'iamtejas23',
-    icon: FaLinkedin,
+    icon: TbBrandLinkedin,
     href: 'https://www.linkedin.com/in/iamtejas23/',
   },
 ];
@@ -61,6 +61,7 @@ const CommandPalette = () => {
       label: p.name,
       hint: p.category,
       group: 'Projects',
+      icon: p.stops ? TbRoute : TbAppWindow,
       href: p.link,
     }));
     const writingItems = blogData.map((b) => ({
@@ -68,6 +69,7 @@ const CommandPalette = () => {
       label: b.name,
       hint: 'Medium',
       group: 'Writing',
+      icon: TbBrandMedium,
       href: b.link,
     }));
 
@@ -162,7 +164,7 @@ const CommandPalette = () => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="cmdk-search">
-          <FaSearch aria-hidden="true" />
+          <TbSearch aria-hidden="true" />
           <input
             ref={inputRef}
             value={query}
@@ -193,7 +195,7 @@ const CommandPalette = () => {
                   aria-selected={i === active}
                 >
                   <span className="cmdk-item-label">
-                    {Icon ? <Icon aria-hidden="true" /> : <span className="cmdk-dot" />}
+                    <Icon aria-hidden="true" />
                     {item.label}
                   </span>
                   {item.hint && <span className="cmdk-hint">{item.hint}</span>}

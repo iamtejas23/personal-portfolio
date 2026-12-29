@@ -1,0 +1,151 @@
+.hero {
+  --coach-h: clamp(118px, 19vh, 168px);
+  --platform-h: 74px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: max(640px, calc(100svh - var(--header-h)));
+  background: var(--bg);
+  overflow: clip;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  padding-top: clamp(20px, 5vh, 60px);
+  padding-bottom: 40px;
+}
+.hero-name {
+  font-size: clamp(3.6rem, 11vw, 9.4rem);
+  font-stretch: 122%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.hero-deva {
+  display: block;
+  margin-bottom: -0.08em;
+  font-family: var(--font-deva);
+  font-size: 0.44em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.hero-lead {
+  max-width: 33ch;
+  margin-top: 0.7em;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.38;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero-status { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 600; }
+.hero-status span { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+
+/* Scene: wire, train, track, platform, figure */
+.hero-scene { position: relative; margin-top: auto; height: calc(var(--coach-h) + 28px + var(--platform-h) + 30px); }
+.hero-wire {
+  position: absolute;
+  inset: auto 0 calc(var(--platform-h) + 28px + var(--coach-h) + 25px);
+  height: 2px;
+  background: var(--line);
+}
+.train-depart { position: absolute; bottom: var(--platform-h); left: clamp(12px, 4vw, 64px); width: max-content; }
+.train { display: flex; align-items: flex-end; gap: 10px; animation: train-arrive 2.6s cubic-bezier(0.1, 0.72, 0.16, 1) both; }
+
+.engine, .coach { position: relative; padding-bottom: 24px; }
+.engine-body { display: block; height: calc(var(--coach-h) + 30px); width: auto; overflow: visible; }
+.engine-panto { fill: none; stroke: #77777c; stroke-width: 4; stroke-linejoin: round; }
+.engine-name { fill: #000; font: 750 29px var(--font); font-stretch: 105%; }
+
+.coach-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  align-items: start;
+  gap: 16px;
+  width: clamp(300px, 29vw, 410px);
+  height: var(--coach-h);
+  padding: 20px 16px 0;
+  border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(#3a3a3d 0 3px, var(--s3) 3px calc(100% - 40px), var(--shade) calc(100% - 40px) calc(100% - 37px), var(--s2) calc(100% - 37px));
+}
+.coach::after { content: ''; position: absolute; right: -10px; bottom: 34px; width: 10px; height: 10px; background: var(--shade); }
+.coach:last-child::after { display: none; }
+.engine::after { content: ''; position: absolute; right: -10px; bottom: 34px; width: 10px; height: 10px; background: var(--shade); }
+.coach-door { height: calc(var(--coach-h) - 60px); border: 2px solid var(--shade); border-radius: 5px; background: var(--s2); }
+.coach-windows { display: flex; justify-content: center; gap: 12px; }
+.coach-window {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  max-width: 84px;
+  height: calc(var(--coach-h) - 74px);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: clamp(1.7rem, 4.6vh, 2.5rem);
+}
+.coach-stage { position: absolute; left: 0; right: 0; bottom: 4px; color: var(--text); font-size: 1.05rem; font-weight: 650; line-height: 26px; text-align: center; }
+
+.bogies { position: absolute; inset: auto 26px 0; display: flex; justify-content: space-between; }
+.bogies span { display: flex; gap: 8px; }
+.wheel { display: block; width: 40px; height: 40px; animation: wheel-roll 2.6s cubic-bezier(0.1, 0.72, 0.16, 1) both; }
+
+/* Platform lamp: a pool of light behind the figure, so dark hair reads against black */
+.hero-scene::before {
+  content: '';
+  position: absolute;
+  right: clamp(-160px, calc(9vw - 230px), -40px);
+  bottom: 0;
+  width: 700px;
+  height: min(92vh, 820px);
+  background: radial-gradient(closest-side, #48484c, #1f1f21 55%, transparent);
+}
+.hero-track { position: absolute; inset: auto 0 calc(var(--platform-h) - 6px); height: 6px; background: var(--shade); }
+.hero-platform {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--platform-h) - 6px);
+  background: linear-gradient(var(--s3) 0 12px, var(--line) 12px 14px, var(--bg));
+}
+.hero-figure {
+  position: absolute;
+  z-index: 2;
+  right: clamp(24px, 9vw, 170px);
+  bottom: 22px;
+  width: auto;
+  height: min(74vh, 660px);
+  filter: drop-shadow(0 0 1px #8a8a90);
+}
+
+@keyframes train-arrive { from { transform: translateX(115vw); } }
+@keyframes wheel-roll { from { transform: rotate(3900deg); } }
+
+/* As the visitor scrolls on, the train pulls out and the later stages roll into view. */
+/* The timeline lives in its own, more specific rule: the CSS minifier reorders it behind the
+   `animation` shorthand when they share one, which resets it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .train-depart { animation: train-depart linear both; }
+    .hero .train-depart { animation-timeline: scroll(root); animation-range: 0px 85vh; }
+  }
+  @keyframes train-depart { to { transform: translateX(-46%); } }
+}
+
+@media (max-width: 800px) {
+  .hero { --coach-h: 116px; --platform-h: 60px; min-height: 0; }
+  .hero-copy { padding-top: 26px; padding-bottom: 0; }
+  .hero-name { font-size: clamp(3rem, 15.4vw, 6.4rem); }
+  .hero-scene { height: 340px; margin-top: 8px; }
+  .hero-figure { height: 322px; right: 6px; bottom: 16px; }
+  .train-depart { left: -20px; }
+  .hero-scene::before { right: -150px; width: 420px; height: 420px; }
+  .coach-body { width: 280px; }
+  .wheel { width: 32px; height: 32px; }
+  .engine, .coach { padding-bottom: 20px; }
+}
+@media (max-height: 760px) and (min-width: 801px) {
+  .hero-name { font-size: clamp(3.6rem, 9vw, 7rem); }
+  .hero-actions { margin-top: 18px; }
+}

@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { TbTerminal2 } from 'react-icons/tb';
+import resume from '../../assets/TejasManeResume.pdf';
 import './LiveShell.css';
 
 const PROMPT = 'tejas@kolhapur';
@@ -45,7 +47,7 @@ const runCommand = (raw) => {
       lines: [
         'netflix ci/cd · docker ci/cd · argocd gitops · terraform 3-tier',
         'airbnb clone · thunder · zomato clone · rapidquest',
-        'tip: scroll the projects grid below, or filter DevOps / Frontend',
+        'tip: scroll down to see each pipeline as a route',
       ],
     };
   }
@@ -57,7 +59,7 @@ const runCommand = (raw) => {
     return { href: 'https://github.com/iamtejas23', lines: ['opening github.com/iamtejas23'] };
   }
   if (input === 'resume') {
-    return { lines: ['click View Resume on the profile card, or type: contact'] };
+    return { href: resume, lines: ['opening resume…'] };
   }
   if (input === 'ping') return { lines: ['pong  (12ms)  cluster healthy'] };
   if (input === 'matrix') {
@@ -152,10 +154,8 @@ const LiveShell = () => {
       aria-label="Interactive portfolio terminal"
     >
       <div className="live-shell-bar">
-        <span className="dot" />
-        <span className="dot" />
-        <span className="dot" />
-        <span className="live-shell-title">tejas — zsh</span>
+        <TbTerminal2 aria-hidden="true" />
+        <span>tejas@kolhapur</span>
       </div>
 
       <div className="live-shell-body" ref={bodyRef}>
