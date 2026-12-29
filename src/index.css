@@ -83,7 +83,7 @@ body {
 /* ─── Selection ─────────────────────────────────────── */
 ::selection {
   background-color: var(--accent);
-  color: #fff;
+  color: var(--bg-0);
 }
 
 /* ─── Focus ─────────────────────────────────────────── */

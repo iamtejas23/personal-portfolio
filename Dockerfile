@@ -1,5 +1,5 @@
 # Use the official Node.js image as the base image
-FROM node:14-alpine
+FROM node:22-alpine
 
 # Set the working directory inside the container
 WORKDIR /app
@@ -22,5 +22,5 @@ RUN npm install -g serve
 # Expose port 3000 to the outside world
 EXPOSE 3000
 
-# Command to run the app
-CMD ["serve", "-s", "build", "-l", "3000"]
+# Serve the prerendered route files; no -s, which would send every route to index.html
+CMD ["serve", "build", "-l", "3000"]

@@ -74,9 +74,7 @@ const ContactForm = () => {
             action="https://formsubmit.co/tsmane8787@gmail.com"
             method="POST"
             className="contact-form"
-            noValidate
           >
-            <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_subject" value="New message from portfolio" />
 
             <div className="form-group">
