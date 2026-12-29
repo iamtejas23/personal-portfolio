@@ -89,11 +89,13 @@ const LiveShell = () => {
   const [value, setValue] = useState('');
   const [history, setHistory] = useState([]);
   const histIndex = useRef(-1);
-  const endRef = useRef(null);
+  const bodyRef = useRef(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'nearest' });
+    // Scroll only the terminal, never the page around it
+    const body = bodyRef.current;
+    if (body) body.scrollTop = body.scrollHeight;
   }, [lines]);
 
   const submit = (raw) => {
@@ -156,7 +158,7 @@ const LiveShell = () => {
         <span className="live-shell-title">tejas — zsh</span>
       </div>
 
-      <div className="live-shell-body">
+      <div className="live-shell-body" ref={bodyRef}>
         {lines.map((line, i) => (
           <div key={i} className={`shell-line ${line.kind}`}>
             {line.kind === 'in' ? (
@@ -185,7 +187,6 @@ const LiveShell = () => {
             spellCheck="false"
           />
         </div>
-        <div ref={endRef} />
       </div>
 
       <div className="shell-hints">
