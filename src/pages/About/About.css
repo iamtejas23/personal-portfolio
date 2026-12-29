@@ -1,180 +1,30 @@
-/* ═══════════════════════════════════════════════
-   About Page — Black & White
-═══════════════════════════════════════════════ */
+.about-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: clamp(48px, 7vw, 96px); }
+.about-text p + p { margin-top: 18px; }
+.about-text p { max-width: 58ch; }
+.about-text .about-lead { max-width: 24ch; font-size: clamp(1.6rem, 2.9vw, 2.4rem); font-weight: 550; line-height: 1.22; text-wrap: balance; }
+.about-portrait { height: clamp(300px, 34vw, 440px); border-radius: 12px; background: #3a3a3d; overflow: hidden; }
+.about-portrait img { width: clamp(230px, 27vw, 340px); max-width: none; margin: 28px auto 0; }
 
-.about-page {
-  padding: 32px 24px 48px;
-  display: flex;
-  justify-content: center;
-}
+.about-split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(32px, 5vw, 72px); padding-block: clamp(36px, 5vw, 64px); }
+.about-split .section-title { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.about-split dl > div { padding-block: 22px; border-top: 2px solid var(--line); }
+.about-split dl > div:first-child { padding-top: 0; border: 0; }
+.about-split dt { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.about-split dd { max-width: 62ch; margin-top: 6px; color: var(--muted); }
 
-.about-container {
-  width: 100%;
-  max-width: 820px;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
+.about-education li { position: relative; display: grid; grid-template-columns: 88px 1fr; gap: 34px; padding-bottom: 36px; }
+.about-education li:last-child { padding-bottom: 0; }
+.about-education li::before { content: ''; position: absolute; left: 95px; top: 12px; bottom: -12px; width: 6px; background: var(--shade); }
+.about-education li:last-child::before { display: none; }
+.about-education li::after { content: ''; position: absolute; left: 87px; top: 3px; width: 22px; height: 22px; border: 5px solid var(--shade); border-radius: 50%; background: var(--s2); }
+.edu-year { font-size: 1.5rem; font-weight: 750; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.about-education h3 { font-size: 1.35rem; margin-bottom: 6px; }
+.about-education p { color: var(--muted); }
+.about-education strong { color: var(--text); }
 
-/* ── Intro ─────────────────────────────────── */
-.about-intro h1 {
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 16px;
-}
-
-.about-intro p {
-  color: var(--text-2, #9a9aaa);
-  font-size: 1rem;
-  line-height: 1.75;
-  margin-bottom: 10px;
-}
-
-/* ── Section sub-heading ───────────────────── */
-.about-sub {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--text-2, #9a9aaa);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));
-  margin-bottom: 4px;
-}
-
-/* ── Skill chips ───────────────────────────── */
-.about-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.skill-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border, rgba(255,255,255,0.08));
-  color: var(--text-2, #9a9aaa);
-  transition: transform 150ms ease, border-color 150ms ease,
-              color 150ms ease, box-shadow 150ms ease;
-  cursor: default;
-}
-
-.skill-chip:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}
-
-.skill-chip svg {
-  font-size: 1rem;
-}
-
-/* Keep the icon colours for recognition — they're brand colours, not UI accent */
-.skill-chip.aws        svg { color: #FF9900; }
-.skill-chip.jenkins    svg { color: #D24939; }
-.skill-chip.docker     svg { color: #2496ED; }
-.skill-chip.k8s        svg { color: #326CE5; }
-.skill-chip.terraform  svg { color: #7B42BC; }
-.skill-chip.prometheus svg { color: #E6522C; }
-.skill-chip.grafana    svg { color: #F46800; }
-.skill-chip.azure      svg { color: #0089D6; }
-.skill-chip.react      svg { color: #61dafb; }
-.skill-chip.github-icon svg { color: #e2e2e2; }
-.skill-chip.cloud      svg { color: #a0a0a0; }
-
-/* ── Projects ──────────────────────────────── */
-.about-projects {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.about-project-item {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));
-}
-
-.about-project-item:last-child { border-bottom: none; }
-
-.about-project-item h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-1, #efefef);
-  margin-bottom: 6px;
-}
-
-.about-project-item p {
-  color: var(--text-2, #9a9aaa);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-/* ── Education ─────────────────────────────── */
-.about-education {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  position: relative;
-  padding-left: 8px;
-}
-
-.about-education::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
-}
-
-.about-edu-item {
-  display: flex;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));
-}
-
-.about-edu-item:last-child { border-bottom: none; }
-
-.edu-year {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-2, #9a9aaa);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-sm, 8px);
-  padding: 4px 10px;
-  height: fit-content;
-  white-space: nowrap;
-  margin-top: 2px;
-}
-
-.edu-detail h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-1, #efefef);
-  margin-bottom: 4px;
-}
-
-.edu-detail p {
-  font-size: 0.875rem;
-  color: var(--text-2, #9a9aaa);
-  line-height: 1.55;
-}
-
-.edu-detail strong { color: var(--text-1, #efefef); }
-
-/* ── Responsive ────────────────────────────── */
-@media (max-width: 600px) {
-  .about-page { padding: 20px 16px 48px; }
-  .about-edu-item { flex-direction: column; gap: 8px; }
+@media (max-width: 800px) {
+  .about-intro, .about-split { grid-template-columns: minmax(0, 1fr); }
+  .about-education li { grid-template-columns: 62px 1fr; }
+  .about-education li::before { left: 77px; }
+  .about-education li::after { left: 69px; }
 }

@@ -1,0 +1,4 @@
+.station-clock { display: flex; align-items: center; gap: 18px; }
+.station-clock svg { width: 92px; flex: none; }
+.station-clock p { display: flex; flex-direction: column; line-height: 1.25; }
+.station-clock strong { font-size: 1.9rem; font-weight: 750; font-variant-numeric: tabular-nums; }

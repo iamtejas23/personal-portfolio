@@ -1,10 +1,9 @@
 import React from 'react';
 import './home.css';
-import GitHubCard from '../../components/GitHubCard/GitHubCard ';
+import Hero from '../../components/Hero/Hero';
 import Projects from '../../components/Projects/Projects';
-import Skills from '../../components/Skills/Skills ';
+import Skills from '../../components/Skills/Skills';
 import LiveShell from '../../components/LiveShell/LiveShell';
-import TechMarquee from '../../components/TechMarquee/TechMarquee';
 import useSEO from '../../hooks/useSEO';
 import { ROUTE_SEO } from '../../seo/seoConfig';
 
@@ -14,31 +13,25 @@ const Home = () => {
   });
 
   return (
-    <div className="home">
-      <div className="home-profile">
-        <GitHubCard />
-      </div>
-
-      <section className="home-intro" aria-label="Introduction">
-        <p>
-          I build <strong>cloud infrastructure</strong> and <strong>CI/CD pipelines</strong> that
-          ship software faster and break less. My stack spans <strong>AWS</strong>, <strong>Kubernetes</strong>,{' '}
-          <strong>Terraform</strong>, <strong>Docker</strong>, and <strong>Jenkins</strong> on the DevOps side,
-          with <strong>React</strong> and <strong>Next.js</strong> for the frontend.
-          Currently based in Kolhapur, India — open to remote opportunities worldwide.
-        </p>
-        <div className="home-intro-tags" aria-hidden="true">
-          {['AWS', 'Kubernetes', 'Docker', 'Terraform', 'Jenkins', 'ArgoCD', 'Ansible', 'React', 'CI/CD'].map(t => (
-            <span key={t} className="intro-tag">{t}</span>
-          ))}
+    <>
+      <Hero />
+      <section className="intro">
+        <div className="wrap intro-grid">
+          <div>
+            <h2 className="section-title">Ask the terminal</h2>
+            <p>
+              On the DevOps side my stack spans <strong>AWS</strong>, <strong>Kubernetes</strong>,{' '}
+              <strong>Terraform</strong>, <strong>Docker</strong>, and <strong>Jenkins</strong>, with{' '}
+              <strong>React</strong> and <strong>Next.js</strong> for the frontend.
+            </p>
+            <p>Type a command to look around, or pick one below the prompt.</p>
+          </div>
+          <LiveShell />
         </div>
       </section>
-
-      <TechMarquee />
-      <LiveShell />
       <Projects />
       <Skills />
-    </div>
+    </>
   );
 };
 
