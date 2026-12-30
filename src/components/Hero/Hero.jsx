@@ -4,6 +4,9 @@ import {
   SiKubernetes, SiArgo, SiAmazonaws, SiPrometheus, SiGrafana,
 } from 'react-icons/si';
 import { TbFileText, TbBrandGithub } from 'react-icons/tb';
+import loco from '../../assets/train-loco.webp';
+import coach from '../../assets/train-coach.webp';
+import wheel from '../../assets/train-wheel.webp';
 import figure from '../../assets/tejas-cutout.webp';
 import ResumeViewer from '../ResumeViewer/ResumeViewer';
 import './Hero.css';
@@ -17,46 +20,16 @@ const COACHES = [
   { stage: 'Observe', tools: [[SiPrometheus, '#f57052'], [SiGrafana, '#ff8a3d']] },
 ];
 
-const Wheel = () => (
-  <svg className="wheel" viewBox="0 0 44 44" aria-hidden="true">
-    <circle cx="22" cy="22" r="21" fill="#3a3a3d" />
-    <circle cx="22" cy="22" r="14.5" fill="none" stroke="#98989e" strokeWidth="2.5" />
-    <path d="M22 8v28M8 22h28" stroke="#98989e" strokeWidth="2.5" />
-    <circle cx="22" cy="22" r="4.5" fill="#f5f5f5" />
-  </svg>
-);
+// Axle positions in metres from the left edge of each render, matching the 3D model.
+const LOCO_AXLES = [2.05, 3.6, 5.15, 9.05, 10.6, 12.15];
+const COACH_AXLES = [1.83, 4.27, 7.93, 10.37];
 
-const Bogies = () => (
-  <div className="bogies">
-    <span><Wheel /><Wheel /></span>
-    <span><Wheel /><Wheel /></span>
-  </div>
-);
-
-const Engine = () => (
-  <div className="engine">
-    <svg className="engine-body" viewBox="0 0 400 190" aria-hidden="true">
-      <defs>
-        <linearGradient id="beam" x1="1" x2="0">
-          <stop offset="0" stopColor="#ffe9a3" stopOpacity=".6" />
-          <stop offset="1" stopColor="#ffe9a3" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M30 108v12L-260 172V62Z" fill="url(#beam)" />
-      <path className="engine-panto" d="M226 36 200 18 226 2 M214 2h30" />
-      <rect x="196" y="30" width="62" height="8" rx="2" fill="#77777c" />
-      <path d="M14 172v-50c0-26 8-42 28-56l30-21c7-5 14-7 24-7h296c4 0 8 4 8 8v126Z" fill="#dcdce0" />
-      <path d="M45 78 78 54c4-3 8-4 13-4h23v44H34c2-7 6-12 11-16Z" fill="#1c1c1e" />
-      <path d="m62 94 26-44h13L75 94Z" fill="#fff" opacity=".12" />
-      <rect x="128" y="50" width="34" height="44" rx="5" fill="#1c1c1e" />
-      <path d="M14 132h386v16H14Z" fill="#171718" />
-      <circle className="engine-lamp" cx="30" cy="114" r="8" fill="#ffcb1f" />
-      <text x="182" y="98" className="engine-name">Tejas Express</text>
-      <path d="M4 158h22v14H4z" fill="#5c5c61" />
-    </svg>
-    <Bogies />
-  </div>
-);
+// The wheels are separate images behind the body, so they can turn under fixed axle boxes.
+const Wheels = ({ axles }) => axles.map((x) => (
+  <span className="axle" key={x} style={{ '--x': x }}>
+    <img className="wheel" src={wheel} alt="" width="112" height="112" />
+  </span>
+));
 
 const Hero = () => {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -87,31 +60,31 @@ const Hero = () => {
 
       <div className="hero-scene">
         <div className="hero-wire" aria-hidden="true" />
+        <div className="hero-track" aria-hidden="true" />
         <div className="train-depart">
           <div
             className="train"
             role="img"
             aria-label="A train called the Tejas Express. Its coaches are pipeline stages: source, build, provision, deploy and observe."
           >
-            <Engine />
+            <div className="loco">
+              <span className="loco-beam" />
+              <Wheels axles={LOCO_AXLES} />
+              <img className="vehicle" src={loco} alt="" width="1420" height="560" fetchpriority="high" />
+              <span className="loco-lamp" />
+            </div>
             {COACHES.map(({ stage, tools }) => (
               <div className="coach" key={stage}>
-                <div className="coach-body">
-                  <span className="coach-door" />
-                  <div className="coach-windows">
-                    {tools.map(([Icon, color], i) => (
-                      <span key={i} className="coach-window"><Icon style={{ color }} aria-hidden="true" /></span>
-                    ))}
-                  </div>
-                  <span className="coach-door" />
-                  <span className="coach-stage">{stage}</span>
-                </div>
-                <Bogies />
+                <Wheels axles={COACH_AXLES} />
+                <img className="vehicle" src={coach} alt="" width="1220" height="450" />
+                <span className="coach-stage">
+                  {stage}
+                  {tools.map(([Icon, color], i) => <Icon key={i} style={{ color }} aria-hidden="true" />)}
+                </span>
               </div>
             ))}
           </div>
         </div>
-        <div className="hero-track" aria-hidden="true" />
         <div className="hero-platform" aria-hidden="true" />
         <img
           className="hero-figure"
