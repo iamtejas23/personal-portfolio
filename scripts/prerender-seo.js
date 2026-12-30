@@ -158,9 +158,15 @@ function main() {
       ? path.join(outputRoot, 'index.html')
       : route === '/404'
         ? path.join(outputRoot, '404.html')
-        : path.join(outputRoot, `${route.slice(1)}.html`); // about.html is served at /about; about/index.html would redirect to /about/
+        : path.join(outputRoot, `${route.slice(1)}.html`);
     pages.push(html.replace(/<link[^>]*>/g, ''));
     fs.writeFileSync(output, html);
+    // /about is served from about.html, and /about/ from about/index.html. Both must exist: browsers
+    // still remember an old permanent redirect from /about to /about/, so sending /about/ back would loop.
+    if (route !== '/' && route !== '/404') {
+      fs.mkdirSync(path.join(outputRoot, route.slice(1)), { recursive: true });
+      fs.writeFileSync(path.join(outputRoot, route.slice(1), 'index.html'), html);
+    }
     console.log(`Prerendered ${route} -> ${path.relative(root, output)}`);
   });
   checkMarathiLetters(template, pages);
