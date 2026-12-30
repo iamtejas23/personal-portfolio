@@ -1,12 +1,6 @@
 # Force HTTPS
 http://tejasmane.netlify.app/* https://tejasmane.netlify.app/:splat 301!
 
-# Keep public app routes on the SPA while returning a real 404 for unknown paths.
-/ /index.html 200
-/about/ /about 301
-/contact/ /contact 301
-/blogs/ /blogs 301
-/about /about/index.html 200!
-/contact /contact/index.html 200!
-/blogs /blogs/index.html 200!
+# Pages are built as about.html, blogs.html and contact.html, which Netlify serves at /about,
+# /blogs and /contact. Anything else is a real 404.
 /* /404.html 404

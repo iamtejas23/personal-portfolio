@@ -38,7 +38,7 @@ const Hero = () => {
     <section className="hero">
       <div className="wrap hero-copy">
         <h1 className="hero-name">
-          <span className="hero-deva" lang="mr" aria-hidden="true">तेजस माने</span>
+          <span className="hero-deva" lang="mr" aria-hidden="true">तेजस माने</span>{' '}
           Tejas Mane
         </h1>
         <p className="hero-lead">
