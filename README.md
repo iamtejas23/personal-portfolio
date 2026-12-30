@@ -27,7 +27,7 @@
 ### 🌐 Connect With Me
 <p align="left">
   <a href="https://twitter.com/iamtejas23" target="_blank"><img src="https://skillicons.dev/icons?i=twitter" alt="twitter" height="40"/></a>
-  <a href="https://linkedin.com/in/tejas-mane-9621221b4" target="_blank"><img src="https://skillicons.dev/icons?i=linkedin" alt="linkedin" height="40"/></a>
+  <a href="https://www.linkedin.com/in/iamtejas23/" target="_blank"><img src="https://skillicons.dev/icons?i=linkedin" alt="linkedin" height="40"/></a>
   <a href="mailto:tsmane8787@gmail.com" target="_blank"><img src="https://skillicons.dev/icons?i=gmail" alt="gmail" height="40"/></a>
 </p>
 
