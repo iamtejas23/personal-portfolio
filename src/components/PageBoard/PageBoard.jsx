@@ -6,7 +6,7 @@ const PageBoard = ({ marathi, title, children }) => (
   <header className="page-board">
     <div className="wrap">
       <h1>
-        <span lang="mr" aria-hidden="true">{marathi}</span>
+        <span lang="mr" aria-hidden="true">{marathi}</span>{' '}
         {title}
       </h1>
       {children && <p>{children}</p>}

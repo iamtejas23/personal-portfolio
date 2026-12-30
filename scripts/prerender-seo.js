@@ -107,15 +107,22 @@ function routeHtml(pathname, route, template) {
   return html;
 }
 
-function routeLastModified(sourceFile) {
+// The page loads a Marathi font cut down to the letters listed in its URL.
+function checkMarathiLetters(template, pages) {
+  const listed = decodeURIComponent((template.match(/family=Anek\+Devanagari[^"]*?text=([^&"]+)/) || [])[1] || '');
+  const missing = [...new Set(pages.join('').match(/[\u0900-\u097F]/g))].filter((letter) => !listed.includes(letter));
+  if (missing.length) throw new Error(`Add these letters to the Anek Devanagari link in public/index.html: ${missing.join(' ')}`);
+}
+
+function routeLastModified(sourceFiles) {
   try {
-    const changed = execFileSync('git', ['status', '--porcelain', '--', sourceFile, 'src/seo/seoConfig.js'], {
+    const changed = execFileSync('git', ['status', '--porcelain', '--', ...sourceFiles, 'src/seo/seoConfig.js'], {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim();
     if (changed) return new Date().toISOString().slice(0, 10);
-    return execFileSync('git', ['log', '-1', '--format=%cs', '--', sourceFile, 'src/seo/seoConfig.js'], {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...sourceFiles, 'src/seo/seoConfig.js'], {
       cwd: root,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
@@ -127,14 +134,14 @@ function routeLastModified(sourceFile) {
 
 function writeCrawlFiles() {
   const sourceFiles = {
-    '/': 'src/pages/Home/Home.jsx',
-    '/about': 'src/pages/About/About.jsx',
-    '/contact': 'src/pages/Contact/Contact.jsx',
-    '/blogs': 'src/components/BlogCard/BlogCard.jsx',
+    '/': ['src/pages/Home', 'src/components/Hero', 'src/components/Projects', 'src/components/Skills'],
+    '/about': ['src/pages/About', 'src/components/Skills'],
+    '/contact': ['src/pages/Contact'],
+    '/blogs': ['src/components/BlogCard'],
   };
   const routes = Object.entries(ROUTE_SEO).filter(([, route]) => route.canonical && !route.noindex);
   const urls = routes.map(([routePath, route]) => {
-    const lastmod = routeLastModified(sourceFiles[routePath] || 'src/seo/seoConfig.js');
+    const lastmod = routeLastModified(sourceFiles[routePath] || []);
     return `  <url><loc>${route.canonical}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`;
   }).join('\n');
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -144,17 +151,19 @@ function writeCrawlFiles() {
 
 function main() {
   const template = fs.readFileSync(path.join(outputRoot, 'index.html'), 'utf8');
+  const pages = [];
   Object.entries(ROUTE_SEO).forEach(([route, config]) => {
     const html = routeHtml(route === '/404' ? '/404.html' : route, config, template);
     const output = route === '/'
       ? path.join(outputRoot, 'index.html')
       : route === '/404'
         ? path.join(outputRoot, '404.html')
-        : path.join(outputRoot, route.slice(1), 'index.html');
-    fs.mkdirSync(path.dirname(output), { recursive: true });
+        : path.join(outputRoot, `${route.slice(1)}.html`); // about.html is served at /about; about/index.html would redirect to /about/
+    pages.push(html.replace(/<link[^>]*>/g, ''));
     fs.writeFileSync(output, html);
     console.log(`Prerendered ${route} -> ${path.relative(root, output)}`);
   });
+  checkMarathiLetters(template, pages);
   writeCrawlFiles();
   console.log('Generated route-specific metadata, JSON-LD, sitemap.xml and robots.txt.');
 }

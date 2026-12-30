@@ -4,6 +4,12 @@ import './index.css';
 import App from './App';
 
 
+// Every route has one address, without a trailing slash, so the prerendered page always matches.
+const { pathname, search, hash } = window.location;
+if (pathname.length > 1 && pathname.endsWith('/')) {
+  window.history.replaceState(null, '', `/${pathname.replace(/^\/+|\/+$/g, '')}${search}${hash}`);
+}
+
 const container = document.getElementById('root');
 const app = (
   <React.StrictMode>

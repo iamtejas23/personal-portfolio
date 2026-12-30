@@ -40,6 +40,7 @@ export const ROUTE_SEO = {
     canonical: `${SITE_URL}/about`,
     ogType: 'profile',
     pageType: 'AboutPage',
+    navName: 'About',
     pageName: 'About Tejas Mane',
   },
   '/contact': {
@@ -48,6 +49,7 @@ export const ROUTE_SEO = {
     canonical: `${SITE_URL}/contact`,
     ogType: 'website',
     pageType: 'ContactPage',
+    navName: 'Contact',
     pageName: 'Contact Tejas Mane',
   },
   '/blogs': {
@@ -56,6 +58,7 @@ export const ROUTE_SEO = {
     canonical: `${SITE_URL}/blogs`,
     ogType: 'website',
     pageType: 'CollectionPage',
+    navName: 'Writing',
     pageName: 'DevOps and SyncerD Articles by Tejas Mane',
   },
   '/404': {
@@ -77,7 +80,7 @@ export const PERSON_SCHEMA = {
   '@id': personId,
   name: 'Tejas Mane',
   url: `${SITE_URL}/`,
-  image: SOCIAL_IMAGE,
+  image: `${SITE_URL}/tejas-mane.jpg`,
   jobTitle: ['DevOps Engineer', 'Frontend Developer'],
   description: 'DevOps engineer and frontend developer based in Kolhapur, Maharashtra, India. Portfolio covering AWS, Kubernetes, Docker, Terraform, Jenkins, Ansible, ArgoCD, React and Next.js.',
   email: 'tsmane8787@gmail.com',
@@ -91,6 +94,7 @@ export const PERSON_SCHEMA = {
     'https://github.com/iamtejas23',
     'https://www.linkedin.com/in/iamtejas23/',
     'https://twitter.com/IamTejas23',
+    'https://medium.com/@iamtejas23',
     'https://www.instagram.com/iamtejas23/',
   ],
   knowsAbout: [
@@ -124,7 +128,8 @@ export const WEBSITE_SCHEMA = {
   '@type': 'WebSite',
   '@id': websiteId,
   url: `${SITE_URL}/`,
-  name: 'Tejas Mane Portfolio',
+  name: 'Tejas Mane',
+  alternateName: 'Tejas Mane Portfolio',
   description: ROUTE_SEO['/'].description,
   inLanguage: 'en-IN',
   publisher: { '@id': personId },
@@ -166,15 +171,13 @@ export function buildStructuredData(pathname) {
   }
   schema.push(page);
 
-  if (pathname !== '/404') {
+  if (route.navName) {
     schema.push({
       '@type': 'BreadcrumbList',
       '@id': `${route.canonical}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        ...(pathname === '/' ? [] : [{
-          '@type': 'ListItem', position: 2, name: route.pageName, item: route.canonical,
-        }]),
+        { '@type': 'ListItem', position: 2, name: route.navName, item: route.canonical },
       ],
     });
   }
