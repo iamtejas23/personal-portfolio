@@ -13,7 +13,7 @@ const useSEO = ({ title, description, canonical, ogType = 'website', ogImage, no
     const fullCanonical = canonical
       ? (canonical.startsWith('http') ? canonical : `${SITE_URL}${canonical}`)
       : `${SITE_URL}${window.location.pathname}`;
-    const image = ogImage || `${SITE_URL}/og-tejas-mane.jpg`;
+    const image = ogImage || `${SITE_URL}/og-tejas-mane-train.jpg`;
 
     document.title = fullTitle;
 
@@ -42,7 +42,7 @@ const useSEO = ({ title, description, canonical, ogType = 'website', ogImage, no
     setMeta('property', 'og:url', fullCanonical);
     setMeta('property', 'og:type', ogType);
     setMeta('property', 'og:image', image);
-    setMeta('property', 'og:image:alt', 'Tejas Mane — DevOps Engineer and Frontend Developer');
+    setMeta('property', 'og:image:alt', 'Tejas Mane, DevOps engineer, on a station platform at night beside a train called the Tejas Express');
 
     // Twitter
     setMeta('name', 'twitter:title', fullTitle);

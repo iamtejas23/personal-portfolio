@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://tejasmane.netlify.app';
-export const SOCIAL_IMAGE = `${SITE_URL}/og-tejas-mane.jpg`;
+export const SOCIAL_IMAGE = `${SITE_URL}/og-tejas-mane-train.jpg`;
 
 export const BLOG_POSTS = [
   {
