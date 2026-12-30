@@ -153,20 +153,15 @@ function main() {
   const template = fs.readFileSync(path.join(outputRoot, 'index.html'), 'utf8');
   const pages = [];
   Object.entries(ROUTE_SEO).forEach(([route, config]) => {
-    const html = routeHtml(route === '/404' ? '/404.html' : route, config, template);
+    const html = routeHtml(route === '/404' ? '/404.html' : `${route.replace(/\/$/, '')}/`, config, template);
     const output = route === '/'
       ? path.join(outputRoot, 'index.html')
       : route === '/404'
         ? path.join(outputRoot, '404.html')
-        : path.join(outputRoot, `${route.slice(1)}.html`);
+        : path.join(outputRoot, route.slice(1), 'index.html'); // Netlify serves this at /about/ and redirects /about to it
+    fs.mkdirSync(path.dirname(output), { recursive: true });
     pages.push(html.replace(/<link[^>]*>/g, ''));
     fs.writeFileSync(output, html);
-    // /about is served from about.html, and /about/ from about/index.html. Both must exist: browsers
-    // still remember an old permanent redirect from /about to /about/, so sending /about/ back would loop.
-    if (route !== '/' && route !== '/404') {
-      fs.mkdirSync(path.join(outputRoot, route.slice(1)), { recursive: true });
-      fs.writeFileSync(path.join(outputRoot, route.slice(1), 'index.html'), html);
-    }
     console.log(`Prerendered ${route} -> ${path.relative(root, output)}`);
   });
   checkMarathiLetters(template, pages);

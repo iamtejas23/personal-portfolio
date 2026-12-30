@@ -17,10 +17,10 @@ const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        {pathname !== '/contact' && (
+        {pathname !== '/contact/' && (
           <div className="footer-cta">
             <h2 className="section-title">Need a pipeline that runs on time?</h2>
-            <Link to="/contact" className="btn btn-solid"><TbMail aria-hidden="true" /> Contact me</Link>
+            <Link to="/contact/" className="btn btn-solid"><TbMail aria-hidden="true" /> Contact me</Link>
           </div>
         )}
         <div className="footer-row">

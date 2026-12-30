@@ -7,9 +7,9 @@ import './Header.css';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/blogs', label: 'Writing' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/about/', label: 'About' },
+  { to: '/blogs/', label: 'Writing' },
+  { to: '/contact/', label: 'Contact' },
 ];
 
 const Header = () => {

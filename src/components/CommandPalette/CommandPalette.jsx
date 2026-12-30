@@ -11,9 +11,9 @@ import './CommandPalette.css';
 
 const PAGES = [
   { id: 'home', label: 'Home', hint: 'Overview, projects, skills', icon: TbHome, to: '/' },
-  { id: 'about', label: 'About', hint: 'Background and education', icon: TbUser, to: '/about' },
-  { id: 'contact', label: 'Contact', hint: 'Send a message', icon: TbMail, to: '/contact' },
-  { id: 'blogs', label: 'Writing', hint: 'SyncerD on Medium', icon: TbArticle, to: '/blogs' },
+  { id: 'about', label: 'About', hint: 'Background and education', icon: TbUser, to: '/about/' },
+  { id: 'contact', label: 'Contact', hint: 'Send a message', icon: TbMail, to: '/contact/' },
+  { id: 'blogs', label: 'Writing', hint: 'SyncerD on Medium', icon: TbArticle, to: '/blogs/' },
 ];
 
 const ACTIONS = [

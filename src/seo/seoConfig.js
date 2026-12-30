@@ -37,7 +37,7 @@ export const ROUTE_SEO = {
   '/about': {
     title: 'About Tejas Mane | DevOps & Cloud Engineer',
     description: 'Learn about Tejas Mane, a DevOps engineer in Kolhapur, India: AWS, Kubernetes, Docker, Terraform, Jenkins, project work and MCA education.',
-    canonical: `${SITE_URL}/about`,
+    canonical: `${SITE_URL}/about/`,
     ogType: 'profile',
     pageType: 'AboutPage',
     navName: 'About',
@@ -46,7 +46,7 @@ export const ROUTE_SEO = {
   '/contact': {
     title: 'Contact Tejas Mane | DevOps Engineer',
     description: 'Contact Tejas Mane in Kolhapur, India about DevOps, cloud infrastructure, CI/CD roles, freelance work or project collaborations.',
-    canonical: `${SITE_URL}/contact`,
+    canonical: `${SITE_URL}/contact/`,
     ogType: 'website',
     pageType: 'ContactPage',
     navName: 'Contact',
@@ -55,7 +55,7 @@ export const ROUTE_SEO = {
   '/blogs': {
     title: 'DevOps & SyncerD Articles | Tejas Mane',
     description: 'Articles by Tejas Mane on SyncerD, Git repository synchronization, container image workflows and practical DevOps engineering.',
-    canonical: `${SITE_URL}/blogs`,
+    canonical: `${SITE_URL}/blogs/`,
     ogType: 'website',
     pageType: 'CollectionPage',
     navName: 'Writing',
@@ -135,7 +135,8 @@ export const WEBSITE_SCHEMA = {
   publisher: { '@id': personId },
 };
 
-export function buildStructuredData(pathname) {
+export function buildStructuredData(path) {
+  const pathname = path.replace(/\/+$/, '') || '/';
   const route = ROUTE_SEO[pathname] || ROUTE_SEO['/404'];
   const schema = [PERSON_SCHEMA, WEBSITE_SCHEMA];
   const page = {
