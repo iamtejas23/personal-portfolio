@@ -90,7 +90,7 @@ function routeHtml(pathname, route, template) {
   html = setMeta(html, 'property', 'og:url', route.canonical || `${SITE_URL}${pathname}`);
   html = setMeta(html, 'property', 'og:type', route.ogType);
   html = setMeta(html, 'property', 'og:image', SOCIAL_IMAGE);
-  html = setMeta(html, 'property', 'og:image:alt', 'Tejas Mane — DevOps Engineer and Frontend Developer');
+  html = setMeta(html, 'property', 'og:image:alt', 'Tejas Mane, DevOps engineer, on a station platform at night beside a train called the Tejas Express');
   html = setMeta(html, 'property', 'og:image:width', '1200');
   html = setMeta(html, 'property', 'og:image:height', '630');
   html = setMeta(html, 'property', 'og:image:type', 'image/jpeg');
@@ -98,7 +98,7 @@ function routeHtml(pathname, route, template) {
   html = setMeta(html, 'name', 'twitter:title', route.title);
   html = setMeta(html, 'name', 'twitter:description', route.description);
   html = setMeta(html, 'name', 'twitter:image', SOCIAL_IMAGE);
-  html = setMeta(html, 'name', 'twitter:image:alt', 'Tejas Mane — DevOps Engineer and Frontend Developer');
+  html = setMeta(html, 'name', 'twitter:image:alt', 'Tejas Mane, DevOps engineer, on a station platform at night beside a train called the Tejas Express');
 
   const jsonLd = JSON.stringify(buildStructuredData(pathname)).replace(/</g, '\\u003c');
   const jsonLdTag = `<script id="route-jsonld" type="application/ld+json">${jsonLd}</script>`;

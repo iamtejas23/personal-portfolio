@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Source for public/og-tejas-mane-train.jpg, the 1200x630 picture shown when the site is shared.
+     Render from the repo root, then save the PNG as a JPEG:
+     google-chrome --headless --allow-file-access-from-files --window-size=1200,630 --virtual-time-budget=8000 --screenshot=share.png scripts/share-image.html -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@600..800&family=Anek+Latin:wdth,wght@75..125,400..800&display=block" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { --m: 48px; --p: 62px; position: relative; width: 1200px; height: 630px; overflow: hidden; background: #000; color: #f5f5f5; font-family: 'Anek Latin', 'Anek Devanagari', sans-serif; }
+  body > *, .v > * { position: absolute; }
+  .light { right: -190px; bottom: -40px; width: 800px; height: 760px; background: radial-gradient(closest-side, #4c4c50, #1f1f21 55%, transparent); }
+  .deva { left: 60px; top: 34px; font: 700 54px/1.2 'Anek Devanagari'; }
+  h1 { left: 56px; top: 92px; font-size: 128px; font-stretch: 122%; font-weight: 800; line-height: .9; letter-spacing: -.035em; white-space: nowrap; }
+  p { left: 60px; top: 222px; font-size: 36px; font-weight: 600; line-height: 1.25; }
+  .wire { inset: auto 0 calc(var(--p) + var(--m) * 5.7); height: calc(var(--m) * .4); border: solid #55555a; border-width: 1px 0 2px; }
+  .track { inset: auto 0 var(--p); height: calc(var(--m) * .65); background: url(../src/assets/train-track.webp) 0 0 / calc(var(--m) * 6) 100% repeat-x; }
+  .platform { inset: auto 0 0; height: var(--p); background: linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.45) 45%, #000), url(../src/assets/train-platform.webp) 0 0 / auto 100% repeat-x; }
+  .v { bottom: calc(var(--p) + var(--m) * .3); }
+  .v .body { left: 0; bottom: 0; width: 100%; }
+  .loco { left: 54px; width: calc(var(--m) * 14.2); height: calc(var(--m) * 5.6); }
+  .coach { left: calc(54px + var(--m) * 14.2); width: calc(var(--m) * 12.2); height: calc(var(--m) * 4.5); }
+  .wheel { left: calc(var(--m) * (var(--x) - var(--r))); bottom: calc(var(--m) * .22); width: calc(var(--m) * var(--r) * 2); }
+  .lamp { left: calc(var(--m) * -.9); bottom: calc(var(--m) * .8); width: calc(var(--m) * 2.4); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255,240,200,.95) 0 6%, rgba(255,215,130,.38) 16%, transparent); }
+  .beam { right: calc(100% - var(--m) * .35); bottom: calc(var(--m) * -.2); width: calc(var(--m) * 8); height: calc(var(--m) * 4.4); background: linear-gradient(to left, rgba(255,230,165,.5), transparent); clip-path: polygon(100% 47%, 100% 53%, 0 100%, 0 0); }
+  .figure { right: 84px; bottom: 16px; height: 574px; filter: drop-shadow(0 0 1px #8a8a90); }
+</style>
+<div class="light"></div>
+<div class="deva" lang="mr">तेजस माने</div>
+<h1>Tejas Mane</h1>
+<p>DevOps engineer in Kolhapur, India</p>
+<div class="wire"></div>
+<div class="track"></div>
+<div class="v coach"></div>
+<div class="v loco"></div>
+<div class="platform"></div>
+<img class="figure" src="../src/assets/tejas-cutout.webp" />
+<script>
+  // Axle positions in metres, as in Hero.jsx
+  const fill = (sel, img, r, axles, extra = '') => {
+    document.querySelector(sel).innerHTML = axles.map((x) => `<img class="wheel" style="--x:${x};--r:${r}" src="../src/assets/train-wheel.webp">`).join('') + `<img class="body" src="../src/assets/${img}.webp">` + extra;
+  };
+  fill('.loco', 'train-loco', 0.54, [2.05, 3.6, 5.15, 9.05, 10.6, 12.15], '<i class="beam"></i><i class="lamp"></i>');
+  fill('.coach', 'train-coach', 0.46, [1.83, 4.27, 7.93, 10.37]);
+</script>
