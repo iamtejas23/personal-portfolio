@@ -1,80 +1,71 @@
-<h1 align="center">👋 Hey there, I'm <span style="color:#0078ff;">Tejas Mane</span></h1>
-<h3 align="center">🚀 System Engineer | DevOps & Cloud Enthusiast | Full-Stack Developer</h3>
+[![Tejas Mane on a station platform at night, beside a train called the Tejas Express](./docs/home.jpg)](https://tejasmane.netlify.app/)
 
-<p align="center">
-  <img src="https://cdn.dribbble.com/users/5690231/screenshots/16191500/media/4fbd0ec22f13a3521bb37cc5fe8b1cb3.gif" alt="coding" width="450"/>
+# Tejas Mane
+
+DevOps engineer in Kolhapur, India. I build cloud infrastructure and CI/CD pipelines that ship software faster and break less. Open to remote work worldwide.
+
+**[Portfolio](https://tejasmane.netlify.app/)** &nbsp;|&nbsp; **[Resume](src/assets/TejasManeResume.pdf)** &nbsp;|&nbsp; **[LinkedIn](https://www.linkedin.com/in/iamtejas23/)** &nbsp;|&nbsp; **[Medium](https://medium.com/@iamtejas23)** &nbsp;|&nbsp; **[Contact](https://tejasmane.netlify.app/contact/)**
+
+## Pipelines I've built
+
+| Project | Route | More |
+| --- | --- | --- |
+| **Terraform three-tier infrastructure**<br>Cut setup time by 40% | GitHub → Jenkins → Terraform → Load balancer → EC2 → RDS | [Code](https://github.com/iamtejas23/terraform-three-tier-architechture), [post](https://www.linkedin.com/posts/iamtejas23_devops-terraform-infrastructureascode-activity-7228700736308600832-z8TB) |
+| **ArgoCD GitOps on AWS**<br>Continuous deployment to a kOps cluster | Git → Argo CD → Kubernetes → AWS | [Code](https://github.com/iamtejas23/argocd-project), [post](https://www.linkedin.com/posts/iamtejas23_gitops-argocd-kops-activity-7222513866822344705-8SO-) |
+| **Netflix CI/CD pipeline**<br>Build, test and deploy for a Netflix-style app | GitHub → Maven → Jenkins → SonarQube → Ansible → Tomcat | [Post](https://www.linkedin.com/posts/iamtejas23_netflixtech-devops-cicd-activity-7214626995161210880-VJFQ) |
+| **Docker CI/CD pipeline**<br>Automated image builds and deploys | GitHub → Jenkins → Docker → Docker Hub → Container | [Post](https://www.linkedin.com/posts/iamtejas23_devops-cicd-docker-activity-7217474136330162176-RbDP) |
+
+I also build apps: an [Airbnb clone](https://github.com/iamtejas23/air-bnb-clone) in Next.js, a [Zomato clone](https://github.com/iamtejas23/react-zomato-clone) and the [RapidQuest dashboard](https://github.com/iamtejas23/rapidquest) in React, and the [Thunder security app](https://github.com/iamtejas23/thunder) in React Native.
+
+## Tools I work with
+
+<p>
+  <img src="https://skillicons.dev/icons?i=aws,kubernetes,docker,terraform,jenkins,ansible,prometheus,grafana,linux,bash" alt="AWS, Kubernetes, Docker, Terraform, Jenkins, Ansible, Prometheus, Grafana, Linux and Bash" height="44" />
+</p>
+<p>
+  <img src="https://skillicons.dev/icons?i=nodejs,python,postgres,mysql,mongodb,js,react,nextjs,vue" alt="Node.js, Python, PostgreSQL, MySQL, MongoDB, JavaScript, React, Next.js and Vue" height="44" />
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=iamtejas23&label=Profile%20Views&color=brightgreen&style=for-the-badge" alt="profile views" />
-</p>
+## About this site
 
----
+The Tejas Express is a real Indian train, so the site is a railway station at night and the train is a deployment pipeline. Its coaches are the stages: Source, Build, Provision, Deploy and Observe.
 
-### 🌱 About Me
+Worth trying:
 
-- 🌐 Passionate about **DevOps, Cloud & Automation**
-- 🧠 Currently exploring **AWS | Kubernetes | Terraform | Observability**
-- 💻 Experienced with **Docker, CI/CD, Cloud Monitoring, and Infra as Code**
-- 🚀 Love to build and automate **scalable cloud-native systems**
-- 🧩 Open to collaborations on **DevOps, Cloud, and Full-Stack projects**
-- 🗂️ Check out my **[Portfolio](https://tejasmane.netlify.app/)**
-- 📄 View my **[Resume](src/assets/TejasManeResume.pdf)**
-- 📬 Reach me at **tsmane8787@gmail.com**
+- **Scroll the home page** and the train pulls out of the station.
+- **Type `help` in the terminal.** `neofetch` works too, and `sudo` does not.
+- **Press <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd>** to search the site.
 
----
+It is a React single-page app with plain CSS. After each build, a script renders every page to static HTML with its own search metadata and generates the sitemap, so pages are readable before any JavaScript runs. Netlify deploys `main`.
 
-### 🌐 Connect With Me
-<p align="left">
-  <a href="https://twitter.com/iamtejas23" target="_blank"><img src="https://skillicons.dev/icons?i=twitter" alt="twitter" height="40"/></a>
-  <a href="https://www.linkedin.com/in/iamtejas23/" target="_blank"><img src="https://skillicons.dev/icons?i=linkedin" alt="linkedin" height="40"/></a>
-  <a href="mailto:tsmane8787@gmail.com" target="_blank"><img src="https://skillicons.dev/icons?i=gmail" alt="gmail" height="40"/></a>
-</p>
+### Run it
 
----
+You need Node.js 22 and npm.
 
-### ⚙️ Tech Stack
+```bash
+git clone https://github.com/iamtejas23/personal-portfolio.git
+cd personal-portfolio
+npm install
+npm start
+```
 
-#### ☁️ DevOps & Cloud
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=aws,docker,kubernetes,terraform,linux,prometheus,grafana,bash" height="45"/>
-</p>
+The site opens at `http://localhost:3000`. To run the production version in Docker instead:
 
-#### 🧑‍💻 Programming & Backend
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=python,nodejs,php,mysql,postgresql" height="45"/>
-</p>
+```bash
+docker build -t portfolio .
+docker run --rm -p 3000:3000 portfolio
+```
 
-#### 🎨 Frontend & Mobile
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=react,angular,vue,js,ts,html,css" height="45"/>
-</p>
+### Where things are
 
----
+| Path | What it does |
+| --- | --- |
+| `src/pages`, `src/components` | Pages and interface |
+| `src/seo/seoConfig.js` | Page titles, descriptions, structured data and the article list |
+| `scripts/prerender-seo.js` | Turns each page into static HTML and writes the sitemap |
+| `scripts/render-train.py` | Blender source for the 3D train |
+| `scripts/share-image.html` | Source for the link preview picture |
 
-### 📊 GitHub Analytics
+## Say hello
 
-
-<p align="center">
-  <img width="48%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=iamtejas23&layout=compact&theme=tokyonight" />
-</p>
-
----
-
-### 🏆 Achievements & Highlights
-- 🥇 Certified in **AWS Cloud Practitioner (Ongoing)**
-- ⚙️ Hands-on in **EKS, Helm, CI/CD Pipelines, Cloud Monitoring**
-- 💡 Built full-stack apps and deployed on **Kubernetes & Docker**
-- 🔐 Keen interest in **Cybersecurity & Cloud Hardening**
-
----
-
-
-
----
-
-<h4 align="center">✨ Always learning. Always building. Always automating. ✨</h4>
-
-<p align="center">
-  <a href="https://tejasmane.netlify.app/"><img src="https://img.shields.io/badge/🌐%20Visit%20My%20Portfolio-blue?style=for-the-badge" /></a>
-</p>
+Have a pipeline that needs to run on time? [Send me a message](https://tejasmane.netlify.app/contact/).
