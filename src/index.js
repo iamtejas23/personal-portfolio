@@ -2,12 +2,13 @@ import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { ROUTE_SEO } from './seo/seoConfig';
 
 
-// Every route has one address, without a trailing slash, so the prerendered page always matches.
+// Netlify serves each page with a trailing slash (/about/). Match that on hosts that do not redirect.
 const { pathname, search, hash } = window.location;
-if (pathname.length > 1 && pathname.endsWith('/')) {
-  window.history.replaceState(null, '', `/${pathname.replace(/^\/+|\/+$/g, '')}${search}${hash}`);
+if (pathname !== '/' && ROUTE_SEO[pathname]?.canonical) {
+  window.history.replaceState(null, '', `${pathname}/${search}${hash}`);
 }
 
 const container = document.getElementById('root');

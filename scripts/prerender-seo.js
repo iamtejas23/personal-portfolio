@@ -153,12 +153,13 @@ function main() {
   const template = fs.readFileSync(path.join(outputRoot, 'index.html'), 'utf8');
   const pages = [];
   Object.entries(ROUTE_SEO).forEach(([route, config]) => {
-    const html = routeHtml(route === '/404' ? '/404.html' : route, config, template);
+    const html = routeHtml(route === '/404' ? '/404.html' : `${route.replace(/\/$/, '')}/`, config, template);
     const output = route === '/'
       ? path.join(outputRoot, 'index.html')
       : route === '/404'
         ? path.join(outputRoot, '404.html')
-        : path.join(outputRoot, `${route.slice(1)}.html`); // about.html is served at /about; about/index.html would redirect to /about/
+        : path.join(outputRoot, route.slice(1), 'index.html'); // Netlify serves this at /about/ and redirects /about to it
+    fs.mkdirSync(path.dirname(output), { recursive: true });
     pages.push(html.replace(/<link[^>]*>/g, ''));
     fs.writeFileSync(output, html);
     console.log(`Prerendered ${route} -> ${path.relative(root, output)}`);

@@ -1,6 +1,6 @@
 # Force HTTPS
 http://tejasmane.netlify.app/* https://tejasmane.netlify.app/:splat 301!
 
-# Pages are built as about.html, blogs.html and contact.html, which Netlify serves at /about,
-# /blogs and /contact. Anything else is a real 404.
+# Pages are built as about/index.html, so their address is /about/ and Netlify redirects /about to it.
+# Do not reverse this: browsers have cached that redirect permanently. Anything else is a real 404.
 /* /404.html 404

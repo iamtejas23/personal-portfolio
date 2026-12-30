@@ -51,9 +51,9 @@ const runCommand = (raw) => {
       ],
     };
   }
-  if (input === 'blogs' || input === 'blog') return { nav: '/blogs', lines: ['opening writing…'] };
+  if (input === 'blogs' || input === 'blog') return { nav: '/blogs/', lines: ['opening writing…'] };
   if (input === 'contact' || input === 'hire' || input === 'email') {
-    return { nav: '/contact', lines: ['opening contact…  tsmane8787@gmail.com'] };
+    return { nav: '/contact/', lines: ['opening contact…  tsmane8787@gmail.com'] };
   }
   if (input === 'github' || input === 'gh') {
     return { href: 'https://github.com/iamtejas23', lines: ['opening github.com/iamtejas23'] };
